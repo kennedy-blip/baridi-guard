@@ -7,6 +7,11 @@ import 'storage/local_store.dart';
 import 'thermal/hold_time_engine.dart';
 import 'theme/app_theme.dart';
 
+part 'screens/thermal_sim_screen.dart';
+part 'screens/temp_logs_screen.dart';
+part 'screens/stock_triage_screen.dart';
+part 'screens/settings_screen.dart';
+
 void main() { WidgetsFlutterBinding.ensureInitialized(); runApp(const BaridiGuard()); }
 class BaridiGuard extends StatefulWidget {const BaridiGuard({super.key});@override State<BaridiGuard> createState()=>_BaridiGuardState();}
 class _BaridiGuardState extends State<BaridiGuard>{
@@ -19,7 +24,3 @@ class _BaridiGuardState extends State<BaridiGuard>{
 }
 Widget panel(BuildContext c,Widget child)=>Container(width:double.infinity,padding:const EdgeInsets.all(18),decoration:BoxDecoration(color:Theme.of(c).cardTheme.color,borderRadius:BorderRadius.circular(22),border:Border.all(color:Theme.of(c).colorScheme.primary.withValues(alpha:.2))),child:child);
 Widget pageTitle(String a,String b)=>Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text(a,style:const TextStyle(fontSize:25,fontWeight:FontWeight.w800)),Text(b,style:TextStyle(color:Colors.grey.shade500))]);
-part 'screens/thermal_sim_screen.dart';
-part 'screens/temp_logs_screen.dart';
-part 'screens/stock_triage_screen.dart';
-part 'screens/settings_screen.dart';
