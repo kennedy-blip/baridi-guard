@@ -1,25 +1,46 @@
 name: Flutter CI
+
 on:
   push:
     branches: [main]
   pull_request:
     branches: [main]
   workflow_dispatch:
+
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
           cache: true
-      - run: flutter create . --platforms=web,android --project-name=baridi_guard --org com.kennedyblip
-      - run: flutter pub get
-      - run: flutter analyze
-      - run: flutter test
-      - run: flutter build web --wasm --release
-      - run: flutter build apk --release
+
+      - name: Generate Flutter platform scaffolding
+        run: flutter create . --platforms=web,android --project-name=baridi_guard --org com.kennedyblip
+
+      - name: Resolve dependencies
+        run: flutter pub get
+
+      # flutter create generates a starter widget test that targets a template
+      # app rather than BaridiGuard. Keep the project's focused engine tests.
+      - name: Remove generated template widget test
+        run: rm -f test/widget_test.dart
+
+      - name: Analyze
+        run: flutter analyze
+
+      - name: Run tests
+        run: flutter test
+
+      - name: Build web
+        run: flutter build web --wasm --release
+
+      - name: Build Android APK
+        run: flutter build apk --release
+
       - uses: actions/upload-artifact@v4
         with:
           name: baridi-guard-android-apk
