@@ -14,6 +14,7 @@ jobs:
         with:
           channel: stable
           cache: true
+      - run: flutter create . --platforms=web,android --project-name=baridi_guard --org com.kennedyblip
       - run: flutter pub get
       - run: flutter analyze
       - run: flutter test
